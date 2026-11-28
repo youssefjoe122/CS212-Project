@@ -60,6 +60,6 @@ void displaySortedBookings() {
              << " | Court: " << arr[i]->courtName
              << " | Time: " << timeSlots[arr[i]->slotNumber] << "\n";
     }
-    delete[] arr; // Delete the temporary array, not the BST nodes.
+    delete[] arr;
 }
 #endif
