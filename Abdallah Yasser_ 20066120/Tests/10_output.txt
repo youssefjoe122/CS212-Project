@@ -1,0 +1,159 @@
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+Enter Court Name: 
+Court added successfully. Court ID: 1
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+Enter Court ID: Enter Slot Number (1-4): Enter Team Name: 
+Booking completed successfully.
+Booking ID: 1001
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+Enter Court ID: Enter Slot Number (1-4): Enter Team Name: 
+Booking completed successfully.
+Booking ID: 1002
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+Enter Court ID: Enter Slot Number (1-4): Enter Team Name: 
+Booking completed successfully.
+Booking ID: 1003
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+Enter Booking ID to update: 
+Current Team: Zebra
+1. Update Team Name
+2. Change Court and Time
+Choose an option: Enter the new team name: 
+Booking updated successfully.
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+1. Sort by Booking ID
+2. Sort by Team Name
+Choose sorting method: 
+========== SORTED BOOKINGS ==========
+Total bookings: 3
+Booking ID: 1001 | Team: Aaron | Court: Court A | Time: 2:00 - 3:00
+Booking ID: 1002 | Team: Alpha | Court: Court A | Time: 3:00 - 4:00
+Booking ID: 1003 | Team: Middle | Court: Court A | Time: 4:00 - 5:00
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+12. Display Sorted Bookings
+0. Exit
+
+Enter your choice: 
+Thank you for using the system.
