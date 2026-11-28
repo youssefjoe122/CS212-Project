@@ -1,7 +1,5 @@
-// Abdallah - Sorting and Testing
 #ifndef SORTING_H
 #define SORTING_H
-// Include after Booking, root, timeSlots and readInt are defined.
 
 int countBookings(Booking* node) {
     if (node == nullptr) {
