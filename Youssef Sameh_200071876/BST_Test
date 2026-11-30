@@ -1,1 +1,87 @@
 
+#include <iostream>
+#include <string>
+#include "BST.h"
+using namespace std;
+
+Booking* root = nullptr;
+
+string timeSlots[] = {
+    "2:00 - 3:00",
+    "3:00 - 4:00",
+    "4:00 - 5:00",
+    "5:00 - 6:00"
+};
+
+Booking* createBooking(int id, string team) {
+    Booking* newBooking = new Booking;
+
+    newBooking->bookingID = id;
+    newBooking->teamName = team;
+    newBooking->courtID = 1;
+    newBooking->courtName = "Court A";
+    newBooking->slotNumber = 0;
+    newBooking->left = nullptr;
+    newBooking->right = nullptr;
+
+    return newBooking;
+}
+
+void clearTree(Booking* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    clearTree(node->left);
+    clearTree(node->right);
+    delete node;
+}
+
+int main() {
+    cout << "BST Testing Started\n";
+
+    root = insertBooking(root, createBooking(1002, "Team B"));
+    root = insertBooking(root, createBooking(1001, "Team A"));
+    root = insertBooking(root, createBooking(1003, "Team C"));
+
+    cout << "\nInorder Traversal:\n";
+    inorderTraversal(root);
+
+    cout << "\n\nPreorder Traversal:\n";
+    preorderTraversal(root);
+
+    cout << "\n\nSearching for Booking ID 1001:\n";
+
+    Booking* result = searchBooking(root, 1001);
+
+    if (result != nullptr) {
+        cout << "Booking found: " << result->teamName << "\n";
+    } else {
+        cout << "Booking not found.\n";
+    }
+
+    cout << "\nTesting Duplicate ID:\n";
+    root = insertBooking(root, createBooking(1002, "Team D"));
+
+    cout << "\nDeleting Booking ID 1002:\n";
+    root = deleteBooking(root, 1002);
+
+    result = searchBooking(root, 1002);
+
+    if (result == nullptr) {
+        cout << "Booking deleted successfully.\n";
+    } else {
+        cout << "Booking still exists.\n";
+    }
+
+    cout << "\nInorder After Deletion:\n";
+    inorderTraversal(root);
+
+    clearTree(root);
+    root = nullptr;
+
+    cout << "\n\nBST Testing Finished.\n";
+
+    return 0;
+}
+
