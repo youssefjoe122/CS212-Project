@@ -38,19 +38,31 @@ void clearTree(Booking* node) {
 }
 
 int main() {
-    cout << "BST Testing Started\n";
 
+    cout << "BST Test\n";
+
+
+    cout << "\nEmpty tree:\n";
+
+    if (searchBooking(root, 1001) == nullptr) {
+        cout << "Booking not found.\n";
+    }
+
+    root = deleteBooking(root, 1001);
+
+    
     root = insertBooking(root, createBooking(1002, "Team B"));
     root = insertBooking(root, createBooking(1001, "Team A"));
     root = insertBooking(root, createBooking(1003, "Team C"));
 
-    cout << "\nInorder Traversal:\n";
+    cout << "\nInorder:\n";
     inorderTraversal(root);
 
-    cout << "\n\nPreorder Traversal:\n";
+    cout << "\n\nPreorder:\n";
     preorderTraversal(root);
 
-    cout << "\n\nSearching for Booking ID 1001:\n";
+    
+    cout << "\n\nSearch for 1001:\n";
 
     Booking* result = searchBooking(root, 1001);
 
@@ -60,28 +72,68 @@ int main() {
         cout << "Booking not found.\n";
     }
 
-    cout << "\nTesting Duplicate ID:\n";
-    root = insertBooking(root, createBooking(1002, "Team D"));
+    cout << "\nSearch for 1005:\n";
 
-    cout << "\nDeleting Booking ID 1002:\n";
-    root = deleteBooking(root, 1002);
-
-    result = searchBooking(root, 1002);
+    result = searchBooking(root, 1005);
 
     if (result == nullptr) {
-        cout << "Booking deleted successfully.\n";
-    } else {
-        cout << "Booking still exists.\n";
+        cout << "Booking not found.\n";
     }
 
-    cout << "\nInorder After Deletion:\n";
+    
+    cout << "\nDuplicate ID:\n";
+    root = insertBooking(root, createBooking(1002, "Team D"));
+
+    
+    cout << "\nDelete a booking with no children:\n";
+
+    root = deleteBooking(root, 1001);
+
+    if (searchBooking(root, 1001) == nullptr) {
+        cout << "Booking deleted.\n";
+    }
+
+    clearTree(root);
+    root = nullptr;
+
+    
+    cout << "\nDelete a booking with one child:\n";
+
+    root = insertBooking(root, createBooking(1002, "Team B"));
+    root = insertBooking(root, createBooking(1001, "Team A"));
+    root = insertBooking(root, createBooking(1000, "Team C"));
+
+    root = deleteBooking(root, 1001);
+
+    if (searchBooking(root, 1000) != nullptr) {
+        cout << "Booking deleted and child still exists.\n";
+    }
+
+    clearTree(root);
+    root = nullptr;
+
+    
+    cout << "\nDelete a booking with two children:\n";
+
+    root = insertBooking(root, createBooking(1002, "Team B"));
+    root = insertBooking(root, createBooking(1001, "Team A"));
+    root = insertBooking(root, createBooking(1004, "Team D"));
+    root = insertBooking(root, createBooking(1003, "Team C"));
+    root = insertBooking(root, createBooking(1005, "Team E"));
+
+    root = deleteBooking(root, 1002);
+
+    if (searchBooking(root, 1002) == nullptr) {
+        cout << "Booking deleted.\n";
+    }
+
+    cout << "\nBookings after deletion:\n";
     inorderTraversal(root);
 
     clearTree(root);
     root = nullptr;
 
-    cout << "\n\nBST Testing Finished.\n";
+    cout << "\n\nTest finished.\n";
 
     return 0;
 }
-
