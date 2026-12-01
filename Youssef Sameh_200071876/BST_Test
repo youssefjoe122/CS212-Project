@@ -105,9 +105,10 @@ int main() {
 
     root = deleteBooking(root, 1001);
 
-    if (searchBooking(root, 1000) != nullptr) {
-        cout << "Booking deleted and child still exists.\n";
-    }
+    if (searchBooking(root, 1001) == nullptr &&
+    searchBooking(root, 1000) != nullptr) {
+    cout << "Booking deleted and child still exists.\n";
+}
 
     clearTree(root);
     root = nullptr;
