@@ -18,11 +18,9 @@ The Linked List is a singly linked list. New sessions are added at the end of th
 ## 2. Files
 
 - LinkedList.h: Contains the WaitNode structure, the Session structure, the global declarations, and the function prototypes.
-- LinkedList_test.cpp: Contains all Linked List operations and the menu-driven test program.
-- LinkedList_Functions_Report.pdf: Explains the Linked List functions and their time complexity.
-- Test_Cases_Report.pdf: Describes the two test cases with the inputs, the expected results, and the actual results.
-- Test_1_Screenshot.png: Screenshot of Test Case 1.
-- Test_2_Screenshot.png: Screenshot of Test Case 2.
+- LinkedList_menu_test.cpp: Contains all Linked List operations and the menu-driven test program.
+- ScreenShot_test1.md: Contains Test Case 1 (inputs, expected results, actual results, and screenshots).
+- ScreenShot_test2.md: Contains Test Case 2 (inputs, expected results, actual results, and screenshots).
 
 ## 3. Linked List Operations
 
@@ -53,25 +51,12 @@ Each node contains:
 
 ## 5. Testing
 
-The test program is menu-driven. Besides the Linked List operations, it contains two helper options to simulate the other parts of the project:
+The test program is menu-driven. Besides the Linked List operations, it contains two helper options that simulate the other parts of the project: booking or freeing a session, and adding a waiting team.
 
-- Book / free a session (simulates a booking).
-- Add a waiting team (simulates a team in the waiting Queue).
+Two test cases were executed. Each one is documented in its own file:
 
-The program tests the following cases:
-
-- Adding multiple courts to the list.
-- Displaying the court schedule.
-- Finding existing and non-existing sessions.
-- Preventing the removal of a court that has a booked session.
-- Preventing the removal of a court that has a waiting team.
-- Removing a court from the middle of the list.
-- Rejecting a court with a duplicate name.
-- Removing a court that does not exist.
-- Rejecting invalid input (letters and numbers out of range).
-- Exiting the program.
-
-Two test cases were executed, and the screenshots are saved in Test_1_Screenshot.png and Test_2_Screenshot.png.
+- **ScreenShot_test1.md (Test Case 1):** Adding two courts, displaying the court schedule, and finding existing and non-existing sessions.
+- **ScreenShot_test2.md (Test Case 2):** Preventing the removal of a court that has a booked session or a waiting team, removing a court from the middle of the list, and rejecting a duplicate court name, a non-existing court, and invalid input.
 
 All the listed test cases were executed successfully.
 
@@ -85,7 +70,7 @@ The Linked List was implemented manually using pointers without using ready-made
 
 ## 7. Compilation and Execution
 
-Put LinkedList.h and LinkedList_test.cpp in the same folder. The test file includes the header:
+Put LinkedList.h and LinkedList_menu_test.cpp in the same folder. The test file includes the header:
 
 ```cpp
 #include "LinkedList.h"
@@ -94,7 +79,7 @@ Put LinkedList.h and LinkedList_test.cpp in the same folder. The test file inclu
 Compile the file that contains `main()`, then run the generated program:
 
 ```bash
-g++ LinkedList_test.cpp -o LinkedList_Test
+g++ LinkedList_menu_test.cpp -o LinkedList_Test
 ```
 
 To run the program:
