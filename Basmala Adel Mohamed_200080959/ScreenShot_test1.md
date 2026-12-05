@@ -1,4 +1,4 @@
-# Test1 Screenshots
+# TEST CASE 1: Add, Display, and Find Courts Screenshots
 
 <img width="712" height="870" alt="1" src="https://github.com/user-attachments/assets/a5f32cb7-6a8b-4a9d-964e-79934bfd6acf" />
 <br>
