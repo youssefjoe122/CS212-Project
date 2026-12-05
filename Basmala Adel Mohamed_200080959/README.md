@@ -2,8 +2,8 @@
 
 ## Student Information
 
-- Name:Basmala Adel Mohamed
-- Student ID:200080959
+- Name: Basmala Adel Mohamed
+- Student ID: 200080959
 - Project: Sports Facility Booking System
 - Data Structure: Linked List (Court Schedule)
 
@@ -18,9 +18,11 @@ The Linked List is a singly linked list. New sessions are added at the end of th
 ## 2. Files
 
 - LinkedList.h: Contains the WaitNode structure, the Session structure, the global declarations, and the function prototypes.
-- LinkedList_test.cpp: Contains all Linked List operations and the automatic test program.
+- LinkedList_test.cpp: Contains all Linked List operations and the menu-driven test program.
 - LinkedList_Functions_Report.pdf: Explains the Linked List functions and their time complexity.
-- Two_Test_Cases_Screenshots.pdf: Contains screenshots showing the testing results.
+- Test_Cases_Report.pdf: Describes the two test cases with the inputs, the expected results, and the actual results.
+- Test_1_Screenshot.png: Screenshot of Test Case 1.
+- Test_2_Screenshot.png: Screenshot of Test Case 2.
 
 ## 3. Linked List Operations
 
@@ -51,30 +53,33 @@ Each node contains:
 
 ## 5. Testing
 
-The test program runs automatically (no keyboard input is needed) and prints PASS or FAIL for every check.
+The test program is menu-driven. Besides the Linked List operations, it contains two helper options to simulate the other parts of the project:
+
+- Book / free a session (simulates a booking).
+- Add a waiting team (simulates a team in the waiting Queue).
 
 The program tests the following cases:
 
-- Displaying an empty list.
-- Adding courts to the list.
+- Adding multiple courts to the list.
+- Displaying the court schedule.
 - Finding existing and non-existing sessions.
-- Rejecting a court with a duplicate name.
 - Preventing the removal of a court that has a booked session.
 - Preventing the removal of a court that has a waiting team.
 - Removing a court from the middle of the list.
+- Rejecting a court with a duplicate name.
 - Removing a court that does not exist.
-- Deleting the first session and the last session.
-- Deleting a session that has a waiting team or does not exist.
-- Clearing the whole list.
+- Rejecting invalid input (letters and numbers out of range).
+- Exiting the program.
 
-All the listed test cases were executed successfully (25 of 25 checks passed).
+Two test cases were executed, and the screenshots are saved in Test_1_Screenshot.png and Test_2_Screenshot.png.
+
+All the listed test cases were executed successfully.
 
 ## 6. Libraries Used
 
 - `<iostream>` for input and output.
 - `<string>` for storing court names and team names.
 - `<cstdlib>` for the exit function.
-- `<sstream>` for giving automatic input to the test program.
 
 The Linked List was implemented manually using pointers without using ready-made data structures.
 
