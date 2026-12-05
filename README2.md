@@ -72,4 +72,40 @@ The program shows a menu. Type the number of an option and press Enter.
 ### Quick example
 
 1. Choose `1` and enter a court name (for example `Football`). Court ID 1 is created.
-2. Choose `4`, then
+2. Choose `4`, then enter Court ID `1`, Slot Number `1`, and Team Name `Eagles`. The system prints Booking ID 1001.
+3. Choose `4` again with the same court and slot and the team name `Pandas`. The system says the slot is booked and adds the team to the waiting list.
+4. Choose `5` and enter Booking ID `1001`. The booking is cancelled, and Pandas receives the slot with a new Booking ID.
+5. Choose `3` to display the schedule, `12` to display the sorted bookings, or `0` to exit.
+
+### Input rules
+
+- Menu choices, IDs, and slot numbers must be whole numbers. Letters are rejected and the program asks again.
+- The slot number must be between 1 and 4.
+- Names cannot be empty.
+
+## 7. Project Structure
+
+- `Sports_Facility_Booking.cpp`: the main program that combines all the parts.
+- `Sorting.h`: the sorting part.
+- Team member folders: each folder contains the member's part, its test program, README, and test screenshots.
+  - `Ahmed Mahmoud_200071898`: Queue
+  - `Basmala Adel Mohamed_200080959`: Linked List
+  - `Youssef Sameh_200071876`: Binary Search Tree
+  - `Abdallah Yasser_200066120`: Sorting, testing, and documentation
+  - `Abdelsalam Mohamed_200064814`: Main program (menu and booking operations)
+  - `iman fathy_200080984`: Stack (cancellation history)
+
+## 8. Limitations
+
+- The BST is not balanced. It can become a chain because Booking IDs increase one by one, so searching can take O(n) in the worst case.
+- Data is stored in memory only and is lost when the program closes.
+- Bubble Sort takes O(n^2) time.
+- A number followed by letters (for example `3abc`) is read as the number 3.
+- Court IDs and Booking IDs are not limited to a range, so a wrong ID gives a "not found" message.
+- Court names and team names can be repeated.
+
+## 9. Course Information
+
+- Course: CS212 - Data Structures
+- Project: Sports Facility Booking System
+- Language: C++
