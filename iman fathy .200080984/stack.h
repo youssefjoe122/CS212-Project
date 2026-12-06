@@ -1,0 +1,97 @@
+#ifndef STACK_H
+#define STACK_H
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct CancellationNode {
+    int bookingID;
+    string teamName;
+    string courtName;
+    string time;
+    CancellationNode* next;
+};
+
+CancellationNode* top = nullptr;
+
+void pushCancellation(int bookingID, string teamName, string courtName, string time) {
+    CancellationNode* newNode = new CancellationNode;
+
+    newNode->bookingID = bookingID;
+    newNode->teamName = teamName;
+    newNode->courtName = courtName;
+    newNode->time = time;
+    newNode->next = top;
+
+    top = newNode;
+}
+
+CancellationNode* peekCancellation() {
+    return top;
+}
+
+bool stackIsEmpty() {
+    return top == nullptr;
+}
+
+int stackSize() {
+    int count = 0;
+    CancellationNode* temp = top;
+
+    while (temp != nullptr) {
+        count++;
+        temp = temp->next;
+    }
+
+    return count;
+}
+
+void popCancellation() {
+    if (stackIsEmpty()) {
+        cout << "\nCancellation history is empty.\n";
+        return;
+    }
+
+    CancellationNode* temp = top;
+    top = top->next;
+
+    cout << "\nRemoved the latest cancellation record for Booking ID: "
+         << temp->bookingID << "\n";
+
+    delete temp;
+}
+
+void displayCancellations() {
+    if (stackIsEmpty()) {
+        cout << "\nNo cancellation history.\n";
+        return;
+    }
+
+    cout << "\nCancellation Records: " << stackSize() << "\n";
+
+    CancellationNode* latest = peekCancellation();
+    cout << "Most Recent Cancellation: Booking ID " << latest->bookingID << "\n";
+
+    CancellationNode* temp = top;
+
+    while (temp != nullptr) {
+        cout << "\nBooking ID: " << temp->bookingID;
+        cout << "\nTeam: " << temp->teamName;
+        cout << "\nCourt: " << temp->courtName;
+        cout << "\nTime: " << temp->time;
+        cout << "\n------------------------------------\n";
+
+        temp = temp->next;
+    }
+}
+
+void clearStack() {
+    while (top != nullptr) {
+        CancellationNode* temp = top;
+        top = top->next;
+        delete temp;
+    }
+}
+
+#endif
