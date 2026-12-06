@@ -5,14 +5,14 @@
 #include <string>
 using namespace std;
 
-// Node of the Linked List
+
 struct WaitNode {
     int requestID;
     string teamName;
     WaitNode* next;
 };
 
-// Session that owns the waiting Queue
+
 struct Session {
     int courtID;
     int slotNumber;
@@ -20,10 +20,10 @@ struct Session {
     WaitNode* rear;
 };
 
-// Global request ID counter (defined in the .cpp file)
+
 extern int nextRequestID;
 
-// Queue functions
+
 void initializeSession(Session* session, int courtID, int slotNumber);
 void enqueue(Session* session, string teamName);
 WaitNode* dequeue(Session* session);
