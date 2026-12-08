@@ -66,7 +66,6 @@ The program shows a menu. Type the number of an option and press Enter.
 | 9 | Display the waiting list of a time slot |
 | 10 | Display the cancellation history |
 | 11 | Remove the latest cancellation record |
-| 12 | Display the active bookings sorted by Booking ID (1) or by team name (2) |
 | 0 | Exit |
 
 ### Quick example
