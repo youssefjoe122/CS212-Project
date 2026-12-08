@@ -1,0 +1,106 @@
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+0. Exit
+
+Enter your choice: 
+Enter Court Name: 
+Court added successfully. Court ID: 1
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+0. Exit
+
+Enter your choice: 
+Enter Court ID: Enter Slot Number (1-4): Enter Team Name: 
+Booking completed successfully.
+Booking ID: 1001
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+0. Exit
+
+Enter your choice: 
+Enter Booking ID: 
+Booking cancelled successfully.
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+0. Exit
+
+Enter your choice: 
+Cancellation Records: 1
+Most Recent Cancellation: Booking ID 1001
+
+Booking ID: 1001
+Team: Zamalek
+Court: Football Court
+Time: 2:00 - 3:00
+------------------------------------
+
+====================================
+       SPORTS FACILITY BOOKING
+====================================
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+0. Exit
+
+Enter your choice: 
+Thank you for using the system.
