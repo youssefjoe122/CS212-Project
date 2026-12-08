@@ -2,15 +2,40 @@
 CS212 – Data Structures | Abdallah contribution: Sorting, Testing and Documentation
 
 ## Build and run
-Keep Sorting.h and Sports_Facility_Booking.cpp in the same directory. In Visual Studio create a C++ Console App, remove the default main source and add these two files. Build and run (Ctrl+F5). GCC alternative:
-```sh
-g++ -std=c++11 -Wall -Wextra Sports_Facility_Booking.cpp -o sports
-./sports
+Open the folder containing the team's original C++ source in Visual Studio Code. With a C++ compiler installed, open Terminal > New Terminal and run (Windows PowerShell):
+
+```powershell
+g++ -std=c++11 -Wall -Wextra Sports_Facility_Booking.cpp -o booking.exe
+.\booking.exe
 ```
-Option 12 displays active bookings sorted by ID (1) or team name (2). Names are case-sensitive. Sorting only changes a temporary array of pointers, not the BST. Cancelled bookings are excluded; promoted waiting teams appear as active bookings.
+
+Use the actual source filename if it differs in the shared repository.
+
+## Main menu
+1. Add New Court
+2. Remove Court
+3. Display Court Schedule
+4. Make a Booking
+5. Cancel a Booking
+6. Search for a Booking
+7. Update a Booking
+8. Display All Bookings (Inorder / Preorder Traversal)
+9. Display Waiting List
+10. Display Cancellation History
+11. Remove Latest Cancellation Record
+
+0\. Exit
+## Sorting contribution
+Sorting.h contains a manually implemented basic Bubble Sort for active bookings by Booking ID or team name. The algorithm rearranges pointers in a temporary array, not the original BST. The original team menu does not expose this module; integration in the final shared program should be verified with the team.
 
 ## Testing
-Tests/Test_Cases.csv lists executed console tests; numbered input/output files contain actual runs from GCC. Duplicate IDs are generated automatically and cannot be entered via the menu; direct duplicate-ID testing is not included. Repeated team names are allowed in the supplied code, including repeat requests for a booked slot. Screenshots from Visual Studio still need to be captured by the team.
+The Menu_Tests folder contains input and actual output files for each menu operation, plus Test_Results.md and Test_Cases.csv. Menu_Screenshots contains 13 screenshots from the Windows VS Code execution (main menu and all 12 choices). The earlier Tests and Screenshots folders, if present, are separate sorting-module evidence from the standalone integrated test version. Each test starts with a fresh program instance. For Windows PowerShell, run an input file from the source directory (adjust the path to the Tests folder if it is elsewhere):
+
+```powershell
+cmd /c ".\booking.exe < Menu_Tests\01_Add_Court_input.txt"
+```
+
+The recorded menu tests were executed with GCC on Linux. The Windows screenshots document a single continuous session; Windows_Scenario_input.txt reproduces its inputs. Linux_Replay_output.txt records a separate replay against the original uploaded source. The individual Linux tests use their own inputs and need not match the screenshots exactly. Keep earlier sorting-module evidence separate from the original-menu evidence. Duplicate booking IDs are generated automatically and were not directly tested by these menu tests.
 
 ## Limitations
-The unbalanced BST can become a chain because IDs increase sequentially. Data is in memory only. Bubble sort is quadratic in all cases. Original input helpers do not handle EOF safely and accept numeric prefixes; original team code was left unchanged apart from menu integration.
+The unbalanced BST can become a chain because IDs increase sequentially. Data is stored in memory only. Basic Bubble Sort has O(n^2) time complexity. The original input helpers accept numeric prefixes and do not handle EOF safely. No changes to the original team source were made for these tests.

@@ -1,0 +1,35 @@
+1
+Football Court
+1
+Basketball Court
+2
+2
+3
+4
+1
+1
+Zamalek
+5
+1001
+4
+1
+1
+Ahly
+6
+1002
+7
+1002
+1
+Arsenal
+8
+1
+4
+1
+1
+Barcelona
+9
+1
+1
+10
+11
+0

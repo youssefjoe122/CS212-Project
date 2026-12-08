@@ -1,0 +1,14 @@
+﻿Menu option,Input / setup,Expected result,Actual result (Windows screenshot),Result,Evidence
+Menu,Start program,Menu options 0–11 displayed,Menu options 0–11 visible,PASS,../Menu_Screenshots/01_Main_Menu.png
+1,Football Court,Court added; ID 1,Court added successfully. Court ID: 1,PASS,../Menu_Screenshots/02_Add_New_Court.png
+2,Add Basketball Court; remove court 2,Court 2 removed,Court removed successfully.,PASS,../Menu_Screenshots/03_Remove_Court.png
+3,Display schedule,Four available slots in court 1,Four AVAILABLE slots; zero waiting teams each,PASS,../Menu_Screenshots/04_Display_Court_Schedule.png
+4,Court 1; slot 1; Zamalek,Booking 1001 created,Booking completed successfully. Booking ID: 1001,PASS,../Menu_Screenshots/05_Make_Booking.png
+5,Booking 1001,Booking cancelled,Booking cancelled successfully.,PASS,../Menu_Screenshots/06_Cancel_Booking.png
+6,Create Ahly booking; search 1002,Booking 1002 found,Booking Found; Ahly; Football Court; 2:00 - 3:00,PASS,../Menu_Screenshots/07_Search_Booking.png
+7,1002; update name; Arsenal,Name updated,Booking updated successfully.,PASS,../Menu_Screenshots/08_Update_Booking.png
+8,Inorder traversal,Booking 1002 displayed with updated name,1002; Arsenal; Football Court; 2:00 - 3:00,PASS,../Menu_Screenshots/09_Display_All_Bookings.png
+9,Request Barcelona for court 1 slot 1; display waitlist,Barcelona is next in queue,Waiting Teams: 1; Next Team: Barcelona; Request ID: 1,PASS,../Menu_Screenshots/10_Display_Waiting_List.png
+10,Display cancellation history,Cancelled booking 1001 displayed,Cancellation Records: 1; Most Recent Cancellation: Booking ID 1001; Zamalek,PASS,../Menu_Screenshots/11_Display_Cancellation_History.png
+11,Remove latest cancellation record,Record 1001 removed,Removed the latest cancellation record for Booking ID: 1001,PASS,../Menu_Screenshots/12_Remove_Latest_Cancellation.png
+0,Exit,Exit normally,Thank you for using the system; PowerShell prompt returns,PASS,../Menu_Screenshots/13_Exit.png
