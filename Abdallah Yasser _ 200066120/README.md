@@ -23,8 +23,8 @@ Use the actual source filename if it differs in the shared repository.
 9. Display Waiting List
 10. Display Cancellation History
 11. Remove Latest Cancellation Record
-0. Exit
 
+0\. Exit
 ## Sorting contribution
 Sorting.h contains a manually implemented basic Bubble Sort for active bookings by Booking ID or team name. The algorithm rearranges pointers in a temporary array, not the original BST. The original team menu does not expose this module; integration in the final shared program should be verified with the team.
 
