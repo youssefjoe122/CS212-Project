@@ -11,7 +11,7 @@ Executed against the original uploaded team source (menu options 0–11), using 
 | 05_Cancel_Booking | Booking cancelled successfully.; The next team in the waiting list has been moved to this session.; Booking ID: 1002; Team: Ahly | All listed output markers found | PASS |
 | 06_Search_Booking | Booking Found; Team: Zamalek | All listed output markers found | PASS |
 | 07_Update_Booking | Booking updated successfully.; Team: Arsenal | All listed output markers found | PASS |
-| 08_Display_Bookings | Choose traversal:; Booking ID: 1001 | Team: Zamalek; Booking ID: 1002 | Team: Ahly | All listed output markers found | PASS |
+| 08_Display_Bookings | Choose traversal:; Booking ID: 1001; Team: Zamalek; Booking ID: 1002; Team: Ahly | All listed output markers found | PASS |
 | 09_Waiting_List | Waiting Teams: 1; Next Team: Ahly | All listed output markers found | PASS |
 | 10_Cancellation_History | Cancellation Records: 1; Most Recent Cancellation: Booking ID 1001 | All listed output markers found | PASS |
 | 11_Remove_Cancellation_Record | Removed the latest cancellation record for Booking ID: 1001; No cancellation history. | All listed output markers found | PASS |
