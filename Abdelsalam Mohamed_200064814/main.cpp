@@ -1,13 +1,9 @@
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 #include "Booking.h"
-#include "Queue.h"
-#include "LinkedList.h"
-#include "BST.h"
-#include "Stack.h"
-#include "Sorting.h"
 
 string timeSlots[SLOT_COUNT] = {
     "2:00 - 3:00",
@@ -24,47 +20,401 @@ int nextCourtID = 1;
 int nextBookingID = 1001;
 int nextRequestID = 1;
 
+int readInt(string message);
+
+#include "Sorting.h"
+
+
 int readInt(string message) {
+    string line;
     int value;
 
     while (true) {
         cout << message;
 
-        if (cin >> value) {
-            cin.ignore(10000, '\n');
-            return value;
-        }
-
-        if (cin.eof()) {
+        if (!getline(cin, line)) {
             return 0;
         }
 
-        cout << "Please enter a valid number.\n";
-        cin.clear();
-        cin.ignore(10000, '\n');
+        if (line.empty()) {
+            cout << "Please enter a number.\n";
+            continue;
+        }
+
+        try {
+            size_t used = 0;
+            value = stoi(line, &used);
+
+            if (used == line.size()) {
+                return value;
+            }
+        }
+        catch (...) {
+            cout << "Please enter a valid whole number.\n";
+            continue;
+        }
+
+        cout << "Please enter a valid whole number.\n";
     }
 }
+
 
 string readText(string message) {
     string value;
 
-    do {
+    while (true) {
         cout << message;
 
         if (!getline(cin, value)) {
             return "";
         }
 
-        if (value.find_first_not_of(" \t") == string::npos) {
-            cout << "This field cannot be empty.\n";
-        }
-    } while (value.find_first_not_of(" \t") == string::npos);
+        size_t first = value.find_first_not_of(" \t\r");
 
-    return value;
+        if (first == string::npos) {
+            cout << "This field cannot be empty.\n";
+            continue;
+        }
+
+        size_t last = value.find_last_not_of(" \t\r");
+        value = value.substr(first, last - first + 1);
+
+        if (value.size() > 25) {
+            cout << "Maximum length is 25 characters.\n";
+            continue;
+        }
+
+        return value;
+    }
 }
 
+
+Session* findSession(int courtID, int slot) {
+    Session* current = head;
+
+    while (current != nullptr) {
+        if (current->courtID == courtID &&
+            current->slotNumber == slot) {
+            return current;
+        }
+
+        current = current->next;
+    }
+
+    return nullptr;
+}
+
+
+void addSession(int courtID, string courtName, int slot) {
+    Session* node = new Session{
+        courtID,
+        courtName,
+        slot,
+        false,
+        -1,
+        nullptr,
+        nullptr,
+        nullptr
+    };
+
+    if (head == nullptr) {
+        head = node;
+        return;
+    }
+
+    Session* current = head;
+
+    while (current->next != nullptr) {
+        current = current->next;
+    }
+
+    current->next = node;
+}
+
+
+bool queueIsEmpty(Session* session) {
+    return session == nullptr || session->front == nullptr;
+}
+
+
+void enqueue(Session* session, string teamName) {
+    if (session == nullptr) {
+        return;
+    }
+
+    WaitNode* node = new WaitNode{
+        nextRequestID++,
+        teamName,
+        nullptr
+    };
+
+    if (session->rear == nullptr) {
+        session->front = node;
+        session->rear = node;
+    }
+    else {
+        session->rear->next = node;
+        session->rear = node;
+    }
+
+    cout << "Team added to waiting list. Request ID: "
+         << node->requestID << "\n";
+}
+
+
+WaitNode* dequeue(Session* session) {
+    if (queueIsEmpty(session)) {
+        return nullptr;
+    }
+
+    WaitNode* node = session->front;
+    session->front = node->next;
+
+    if (session->front == nullptr) {
+        session->rear = nullptr;
+    }
+
+    node->next = nullptr;
+
+    return node;
+}
+
+
+int queueSize(Session* session) {
+    int count = 0;
+
+    if (session == nullptr) {
+        return count;
+    }
+
+    WaitNode* current = session->front;
+
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+
+    return count;
+}
+
+
+Booking* searchBooking(Booking* node, int id) {
+    if (node == nullptr || node->bookingID == id) {
+        return node;
+    }
+
+    if (id < node->bookingID) {
+        return searchBooking(node->left, id);
+    }
+
+    return searchBooking(node->right, id);
+}
+
+
+Booking* insertBooking(Booking* node, Booking* booking) {
+    if (node == nullptr) {
+        return booking;
+    }
+
+    if (booking->bookingID < node->bookingID) {
+        node->left = insertBooking(node->left, booking);
+    }
+    else if (booking->bookingID > node->bookingID) {
+        node->right = insertBooking(node->right, booking);
+    }
+    else {
+        delete booking;
+    }
+
+    return node;
+}
+
+
+Booking* minimumBooking(Booking* node) {
+    while (node != nullptr && node->left != nullptr) {
+        node = node->left;
+    }
+
+    return node;
+}
+
+
+Booking* deleteBooking(Booking* node, int id) {
+    if (node == nullptr) {
+        return nullptr;
+    }
+
+    if (id < node->bookingID) {
+        node->left = deleteBooking(node->left, id);
+    }
+    else if (id > node->bookingID) {
+        node->right = deleteBooking(node->right, id);
+    }
+    else {
+        if (node->left == nullptr) {
+            Booking* right = node->right;
+            delete node;
+            return right;
+        }
+
+        if (node->right == nullptr) {
+            Booking* left = node->left;
+            delete node;
+            return left;
+        }
+
+        Booking* next = minimumBooking(node->right);
+
+        node->bookingID = next->bookingID;
+        node->teamName = next->teamName;
+        node->courtID = next->courtID;
+        node->courtName = next->courtName;
+        node->slotNumber = next->slotNumber;
+
+        node->right = deleteBooking(node->right, next->bookingID);
+    }
+
+    return node;
+}
+
+
+void showBooking(Booking* booking) {
+    cout << "Booking ID: " << booking->bookingID
+         << " | Team: " << booking->teamName
+         << " | Court: " << booking->courtName
+         << " | Time: " << timeSlots[booking->slotNumber] << "\n";
+}
+
+
+void inorderTraversal(Booking* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    inorderTraversal(node->left);
+    showBooking(node);
+    inorderTraversal(node->right);
+}
+
+
+void preorderTraversal(Booking* node) {
+    if (node == nullptr) {
+        return;
+    }
+
+    showBooking(node);
+    preorderTraversal(node->left);
+    preorderTraversal(node->right);
+}
+
+
+void pushCancellation(Booking* booking) {
+    CancellationNode* node = new CancellationNode{
+        booking->bookingID,
+        booking->teamName,
+        booking->courtName,
+        timeSlots[booking->slotNumber],
+        top
+    };
+
+    top = node;
+}
+
+
+bool stackIsEmpty() {
+    return top == nullptr;
+}
+
+
+int stackSize() {
+    int count = 0;
+    CancellationNode* current = top;
+
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+
+    return count;
+}
+
+
+void displayCancellations() {
+    if (stackIsEmpty()) {
+        cout << "No cancellation history.\n";
+        return;
+    }
+
+    cout << "Cancellation records: " << stackSize() << "\n";
+
+    CancellationNode* current = top;
+
+    while (current != nullptr) {
+        cout << "Booking ID: " << current->bookingID
+             << " | Team: " << current->teamName
+             << " | Court: " << current->courtName
+             << " | Time: " << current->time << "\n";
+
+        current = current->next;
+    }
+}
+
+
+void popCancellation() {
+    if (stackIsEmpty()) {
+        cout << "Cancellation history is empty.\n";
+        return;
+    }
+
+    CancellationNode* node = top;
+    top = top->next;
+
+    cout << "Removed cancellation record for Booking ID: "
+         << node->bookingID << "\n";
+
+    delete node;
+}
+
+
+void makeBookingRecord(string teamName, Session* session) {
+    Booking* booking = new Booking{
+        nextBookingID++,
+        teamName,
+        session->courtID,
+        session->courtName,
+        session->slotNumber,
+        nullptr,
+        nullptr
+    };
+
+    root = insertBooking(root, booking);
+
+    session->isBooked = true;
+    session->bookingID = booking->bookingID;
+
+    cout << "Booking completed. Booking ID: "
+         << booking->bookingID << "\n";
+}
+
+
+void promoteWaitingTeam(Session* session) {
+    WaitNode* waiting = dequeue(session);
+
+    if (waiting == nullptr) {
+        return;
+    }
+
+    cout << "Promoting the next waiting team: "
+         << waiting->teamName << "\n";
+
+    makeBookingRecord(waiting->teamName, session);
+
+    delete waiting;
+}
+
+
 void addCourt() {
-    string name = readText("\nEnter Court Name: ");
+    string name = readText("Enter Court Name: ");
 
     if (name.empty()) {
         return;
@@ -72,91 +422,131 @@ void addCourt() {
 
     int id = nextCourtID++;
 
-    for (int i = 0; i < SLOT_COUNT; i++) {
-        addSession(id, name, i);
+    for (int slot = 0; slot < SLOT_COUNT; slot++) {
+        addSession(id, name, slot);
     }
 
-    cout << "\nCourt added successfully. Court ID: " << id << "\n";
+    cout << "Court added successfully. Court ID: " << id << "\n";
 }
 
-void removeCourt() {
-    int courtID = readInt("\nEnter Court ID to remove: ");
 
-    for (int i = 0; i < SLOT_COUNT; i++) {
-        Session* session = findSession(courtID, i);
+void removeCourt() {
+    int id = readInt("Enter Court ID to remove: ");
+
+    for (int slot = 0; slot < SLOT_COUNT; slot++) {
+        Session* session = findSession(id, slot);
 
         if (session == nullptr) {
-            cout << "\nCourt not found.\n";
+            cout << "Court not found.\n";
             return;
         }
 
         if (session->isBooked || !queueIsEmpty(session)) {
-            cout << "\nThis court has bookings or waiting teams. It cannot be removed.\n";
+            cout << "Court has a booking or waiting teams "
+                 << "and cannot be removed.\n";
             return;
         }
     }
 
-    for (int i = 0; i < SLOT_COUNT; i++) {
-        deleteSession(courtID, i);
+    for (int slot = 0; slot < SLOT_COUNT; slot++) {
+        Session* current = head;
+        Session* previous = nullptr;
+
+        while (current != nullptr &&
+               !(current->courtID == id && current->slotNumber == slot)) {
+            previous = current;
+            current = current->next;
+        }
+
+        if (current != nullptr) {
+            if (previous == nullptr) {
+                head = current->next;
+            }
+            else {
+                previous->next = current->next;
+            }
+
+            delete current;
+        }
     }
 
-    cout << "\nCourt removed successfully.\n";
+    cout << "Court removed successfully.\n";
 }
 
-void promoteWaitingTeam(Session* session) {
-    WaitNode* waitingTeam = dequeue(session);
 
-    if (waitingTeam != nullptr) {
-        cout << "The next team in the waiting list has been moved to this session.\n";
-        makeBookingRecord(waitingTeam->teamName, session);
-        delete waitingTeam;
+void displaySessions() {
+    if (head == nullptr) {
+        cout << "No courts available.\n";
+        return;
+    }
+
+    Session* current = head;
+
+    while (current != nullptr) {
+        cout << "Court " << current->courtID
+             << " - " << current->courtName
+             << " | " << timeSlots[current->slotNumber] << " | ";
+
+        if (current->isBooked) {
+            cout << "BOOKED (ID " << current->bookingID << ")";
+        }
+        else {
+            cout << "AVAILABLE";
+        }
+
+        cout << " | Waiting: " << queueSize(current) << "\n";
+
+        current = current->next;
     }
 }
+
 
 void makeBooking() {
-    int courtID = readInt("\nEnter Court ID: ");
+    int courtID = readInt("Enter Court ID: ");
     int slot = readInt("Enter Slot Number (1-4): ");
 
     if (slot < 1 || slot > SLOT_COUNT) {
-        cout << "\nInvalid slot number.\n";
+        cout << "Invalid slot number.\n";
         return;
     }
 
     Session* session = findSession(courtID, slot - 1);
 
     if (session == nullptr) {
-        cout << "\nCourt or session not found.\n";
+        cout << "Court or session not found.\n";
         return;
     }
 
-    string teamName = readText("Enter Team Name: ");
+    string team = readText("Enter Team Name: ");
 
-    if (teamName.empty()) {
+    if (team.empty()) {
         return;
     }
 
     if (session->isBooked) {
-        cout << "\nThis session is already booked.\n";
-        enqueue(session, teamName);
-        return;
+        enqueue(session, team);
     }
-
-    makeBookingRecord(teamName, session);
+    else {
+        makeBookingRecord(team, session);
+    }
 }
 
+
 void cancelBooking() {
-    int id = readInt("\nEnter Booking ID: ");
+    int id = readInt("Enter Booking ID: ");
     Booking* booking = searchBooking(root, id);
 
     if (booking == nullptr) {
-        cout << "\nBooking not found.\n";
+        cout << "Booking not found.\n";
         return;
     }
 
     Session* session = findSession(booking->courtID, booking->slotNumber);
 
-    if (session == nullptr) {
-        cout << "\nThe session linked to this booking was not found.\n";
+    if (session == nullptr ||
+        !session->isBooked ||
+        session->bookingID != id) {
+        cout << "Booking session could not be verified.\n";
         return;
     }
 
@@ -166,200 +556,202 @@ void cancelBooking() {
     session->isBooked = false;
     session->bookingID = -1;
 
-    cout << "\nBooking cancelled successfully.\n";
+    cout << "Booking cancelled successfully.\n";
+
     promoteWaitingTeam(session);
 }
 
+
 void findBooking() {
-    int id = readInt("\nEnter Booking ID: ");
-    Booking* result = searchBooking(root, id);
-
-    if (result == nullptr) {
-        cout << "\nBooking not found.\n";
-        return;
-    }
-
-    cout << "\nBooking Found";
-    cout << "\nBooking ID: " << result->bookingID;
-    cout << "\nTeam: " << result->teamName;
-    cout << "\nCourt: " << result->courtName;
-    cout << "\nTime: " << timeSlots[result->slotNumber] << "\n";
-}
-
-void updateBooking() {
-    int id = readInt("\nEnter Booking ID to update: ");
+    int id = readInt("Enter Booking ID: ");
     Booking* booking = searchBooking(root, id);
 
     if (booking == nullptr) {
-        cout << "\nBooking not found.\n";
+        cout << "Booking not found.\n";
+    }
+    else {
+        showBooking(booking);
+    }
+}
+
+
+void updateBooking() {
+    int id = readInt("Enter Booking ID to update: ");
+    Booking* booking = searchBooking(root, id);
+
+    if (booking == nullptr) {
+        cout << "Booking not found.\n";
         return;
     }
 
-    cout << "\nCurrent Team: " << booking->teamName;
-    cout << "\n1. Update Team Name";
-    cout << "\n2. Change Court and Time";
+    cout << "1. Update Team Name\n";
+    cout << "2. Change Court and Time\n";
 
-    int choice = readInt("\nChoose an option: ");
+    int choice = readInt("Choose an option: ");
 
     if (choice == 1) {
-        string newName = readText("Enter the new team name: ");
+        string name = readText("Enter new team name: ");
 
-        if (newName.empty()) {
-            return;
+        if (!name.empty()) {
+            booking->teamName = name;
+            cout << "Booking updated.\n";
         }
 
-        booking->teamName = newName;
-        cout << "\nBooking updated successfully.\n";
         return;
     }
 
     if (choice != 2) {
-        cout << "\nInvalid choice.\n";
+        cout << "Invalid choice.\n";
         return;
     }
 
-    int newCourtID = readInt("Enter New Court ID: ");
-    int newSlot = readInt("Enter New Slot Number (1-4): ");
+    int courtID = readInt("Enter New Court ID: ");
+    int slot = readInt("Enter New Slot Number (1-4): ");
 
-    if (newSlot < 1 || newSlot > SLOT_COUNT) {
-        cout << "\nInvalid slot number.\n";
-        return;
-    }
-
-    Session* newSession = findSession(newCourtID, newSlot - 1);
-
-    if (newSession == nullptr) {
-        cout << "\nNew session was not found.\n";
+    if (slot < 1 || slot > SLOT_COUNT) {
+        cout << "Invalid slot number.\n";
         return;
     }
 
     Session* oldSession = findSession(booking->courtID, booking->slotNumber);
+    Session* newSession = findSession(courtID, slot - 1);
 
-    if (oldSession == nullptr) {
-        cout << "\nThe current session was not found. Booking was not changed.\n";
+    if (oldSession == nullptr || newSession == nullptr) {
+        cout << "Session not found. Booking was not changed.\n";
         return;
     }
 
     if (newSession != oldSession &&
         (newSession->isBooked || !queueIsEmpty(newSession))) {
-        cout << "\nThe selected session is booked or has waiting teams.\n";
+        cout << "The selected session is booked or has waiting teams.\n";
         return;
     }
 
     if (newSession != oldSession) {
         oldSession->isBooked = false;
         oldSession->bookingID = -1;
+
         promoteWaitingTeam(oldSession);
 
         newSession->isBooked = true;
-        newSession->bookingID = booking->bookingID;
+        newSession->bookingID = id;
+
         booking->courtID = newSession->courtID;
         booking->courtName = newSession->courtName;
         booking->slotNumber = newSession->slotNumber;
     }
 
-    cout << "\nBooking updated successfully.\n";
+    cout << "Booking updated successfully.\n";
 }
+
 
 void displayAllBookings() {
     if (root == nullptr) {
-        cout << "\nNo bookings available.\n";
+        cout << "No bookings available.\n";
         return;
     }
 
-    cout << "\n1. Inorder Traversal";
-    cout << "\n2. Preorder Traversal";
+    cout << "1. Inorder Traversal\n";
+    cout << "2. Preorder Traversal\n";
 
-    int choice = readInt("\nChoose traversal: ");
+    int choice = readInt("Choose traversal: ");
 
     if (choice == 1) {
         inorderTraversal(root);
-    } else if (choice == 2) {
-        preorderTraversal(root);
-    } else {
-        cout << "\nInvalid choice.\n";
     }
-
-    cout << "\n";
+    else if (choice == 2) {
+        preorderTraversal(root);
+    }
+    else {
+        cout << "Invalid choice.\n";
+    }
 }
 
+
 void displayWaitingList() {
-    int courtID = readInt("\nEnter Court ID: ");
+    int courtID = readInt("Enter Court ID: ");
     int slot = readInt("Enter Slot Number (1-4): ");
 
     if (slot < 1 || slot > SLOT_COUNT) {
-        cout << "\nInvalid slot number.\n";
+        cout << "Invalid slot number.\n";
         return;
     }
 
     Session* session = findSession(courtID, slot - 1);
 
     if (session == nullptr) {
-        cout << "\nSession not found.\n";
+        cout << "Session not found.\n";
         return;
     }
 
     if (queueIsEmpty(session)) {
-        cout << "\nNo teams are waiting for this session.\n";
+        cout << "Waiting list is empty.\n";
         return;
     }
 
-    cout << "\nWaiting Teams: " << queueSize(session) << "\n";
+    cout << "Waiting teams: " << queueSize(session) << "\n";
+    cout << "Next team: " << session->front->teamName << "\n";
 
-    WaitNode* first = queueFront(session);
-    cout << "Next Team: " << first->teamName << "\n";
+    WaitNode* current = session->front;
 
-    WaitNode* temp = session->front;
+    while (current != nullptr) {
+        cout << "Request ID: " << current->requestID
+             << " | Team: " << current->teamName << "\n";
 
-    while (temp != nullptr) {
-        cout << "Request ID: " << temp->requestID;
-        cout << " | Team: " << temp->teamName << "\n";
-        temp = temp->next;
+        current = current->next;
     }
 }
+
 
 void displaySystemStatistics() {
-    int waitingCount = 0;
-    Session* temp = head;
+    int courts = 0;
+    int sessions = 0;
+    int waiting = 0;
+    int lastCourt = -1;
 
-    while (temp != nullptr) {
-        waitingCount += queueSize(temp);
-        temp = temp->next;
+    Session* current = head;
+
+    while (current != nullptr) {
+        sessions++;
+        waiting += queueSize(current);
+
+        if (current->courtID != lastCourt) {
+            courts++;
+            lastCourt = current->courtID;
+        }
+
+        current = current->next;
     }
 
-    cout << "\n========== SYSTEM STATISTICS ==========\n";
-    cout << "Courts: " << countCourts() << "\n";
-    cout << "Court Sessions (Linked List): " << countSessions() << "\n";
-    cout << "Active Bookings (BST): " << bookingCount(root) << "\n";
-    cout << "Waiting Teams (Queue): " << waitingCount << "\n";
-    cout << "Cancellation Records (Stack): " << stackSize() << "\n";
-
-    cout << "Linked List: " << (head == nullptr ? "Empty" : "Not empty") << "\n";
-    cout << "BST: " << (root == nullptr ? "Empty" : "Not empty") << "\n";
-    cout << "Stack: " << (stackIsEmpty() ? "Empty" : "Not empty") << "\n";
-
-    if (waitingCount == 0) {
-        cout << "All waiting queues are empty.\n";
-    } else {
-        cout << "At least one waiting queue has teams.\n";
-    }
+    cout << "Courts: " << courts << "\n";
+    cout << "Sessions: " << sessions << "\n";
+    cout << "Active bookings: " << countBookings(root) << "\n";
+    cout << "Waiting teams: " << waiting << "\n";
+    cout << "Cancellation records: " << stackSize() << "\n";
 }
+
 
 void clearQueue(Session* session) {
-    while (session->front != nullptr) {
-        WaitNode* temp = dequeue(session);
-        delete temp;
+    WaitNode* node = dequeue(session);
+
+    while (node != nullptr) {
+        delete node;
+        node = dequeue(session);
     }
 }
+
 
 void clearSessions() {
     while (head != nullptr) {
-        Session* temp = head;
+        Session* node = head;
         head = head->next;
-        clearQueue(temp);
-        delete temp;
+
+        clearQueue(node);
+
+        delete node;
     }
 }
+
 
 void clearBookings(Booking* node) {
     if (node == nullptr) {
@@ -368,86 +760,105 @@ void clearBookings(Booking* node) {
 
     clearBookings(node->left);
     clearBookings(node->right);
+
     delete node;
 }
 
+
 void clearStack() {
     while (top != nullptr) {
-        CancellationNode* temp = top;
+        CancellationNode* node = top;
         top = top->next;
-        delete temp;
+
+        delete node;
     }
 }
+
 
 int main() {
     int choice;
 
     do {
-        cout << "\n====================================";
-        cout << "\n       SPORTS FACILITY BOOKING";
-        cout << "\n====================================";
-        cout << "\n1. Add New Court";
-        cout << "\n2. Remove Court";
-        cout << "\n3. Display Court Schedule";
-        cout << "\n4. Make a Booking";
-        cout << "\n5. Cancel a Booking";
-        cout << "\n6. Search for a Booking";
-        cout << "\n7. Update a Booking";
-        cout << "\n8. Display All Bookings";
-        cout << "\n9. Display Waiting List";
-        cout << "\n10. Display Cancellation History";
-        cout << "\n11. Remove Latest Cancellation Record";
-        cout << "\n12. Display Sorted Bookings";
-        cout << "\n13. Display System Statistics";
-        cout << "\n0. Exit";
+        cout << "\n====================================\n";
+        cout << "       SPORTS FACILITY BOOKING\n";
+        cout << "====================================\n";
 
-        choice = readInt("\n\nEnter your choice: ");
+        cout << "1. Add New Court\n";
+        cout << "2. Remove Court\n";
+        cout << "3. Display Court Schedule\n";
+        cout << "4. Make a Booking\n";
+        cout << "5. Cancel a Booking\n";
+        cout << "6. Search for a Booking\n";
+        cout << "7. Update a Booking\n";
+        cout << "8. Display All Bookings\n";
+        cout << "9. Display Waiting List\n";
+        cout << "10. Display Cancellation History\n";
+        cout << "11. Remove Latest Cancellation Record\n";
+        cout << "12. Display Sorted Bookings\n";
+        cout << "13. Display System Statistics\n";
+        cout << "0. Exit\n";
+
+        choice = readInt("Enter your choice: ");
 
         switch (choice) {
-        case 1:
-            addCourt();
-            break;
-        case 2:
-            removeCourt();
-            break;
-        case 3:
-            displaySessions();
-            break;
-        case 4:
-            makeBooking();
-            break;
-        case 5:
-            cancelBooking();
-            break;
-        case 6:
-            findBooking();
-            break;
-        case 7:
-            updateBooking();
-            break;
-        case 8:
-            displayAllBookings();
-            break;
-        case 9:
-            displayWaitingList();
-            break;
-        case 10:
-            displayCancellations();
-            break;
-        case 11:
-            popCancellation();
-            break;
-        case 12:
-            displaySortedBookings();
-            break;
-        case 13:
-            displaySystemStatistics();
-            break;
-        case 0:
-            cout << "\nThank you for using the system.\n";
-            break;
-        default:
-            cout << "\nInvalid choice. Try again.\n";
+            case 1:
+                addCourt();
+                break;
+
+            case 2:
+                removeCourt();
+                break;
+
+            case 3:
+                displaySessions();
+                break;
+
+            case 4:
+                makeBooking();
+                break;
+
+            case 5:
+                cancelBooking();
+                break;
+
+            case 6:
+                findBooking();
+                break;
+
+            case 7:
+                updateBooking();
+                break;
+
+            case 8:
+                displayAllBookings();
+                break;
+
+            case 9:
+                displayWaitingList();
+                break;
+
+            case 10:
+                displayCancellations();
+                break;
+
+            case 11:
+                popCancellation();
+                break;
+
+            case 12:
+                displaySortedBookings();
+                break;
+
+            case 13:
+                displaySystemStatistics();
+                break;
+
+            case 0:
+                cout << "Thank you for using the system.\n";
+                break;
+
+            default:
+                cout << "Invalid choice.\n";
         }
 
     } while (choice != 0);

@@ -14,9 +14,7 @@ string timeSlots[SLOT_COUNT] = {
 Session* head = nullptr;
 int nextCourtID = 1;
 
-// ---------------- input helpers ----------------
 
-// reads a whole number between low and high, repeats until it is valid
 int readInt(string message, int low, int high) {
     int value;
 
