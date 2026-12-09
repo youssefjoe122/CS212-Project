@@ -1,40 +1,64 @@
 Main Application – Sports Facility Booking System
 
-Student Information
-- Name: Abdelsalam Mohamed
-- Student ID: 200064814
-- Course: CS212 – Data Structures
-- Project: Sports Facility Booking System
+1. Student Information
 
-1. Description
-The main application manages sports courts, bookings, waiting lists, and cancellation history through a menu-driven system.
+Name: Abdelsalam Mohamed Abdelsalam Ahmed Abdeldayem  
+Student ID: 200064814  
+Course: CS212 – Data Structures  
+CRN Practical Section: 7180  
+Team Number: 56
 
-2. Files
-- main.cpp: Main menu and application workflows.
-- Booking.h: Shared data structures and global declarations.
+2. Description
 
-3. Main Operations
-- Add and remove sports courts.
-- Create and cancel bookings.
-- Search for bookings using Booking ID.
-- Update team names and booking time slots.
-- Display court schedules and waiting lists.
-- Manage cancellation history.
+This part contains the main program for managing sports courts and bookings. Users can add courts, make or cancel bookings, update booking details, and manage waiting lists through a simple menu.
 
-4. Data Structure Integration
-The application coordinates the Linked List, Queue, BST, and Stack.
+3. Files
 
-- Linked List: Stores court sessions.
-- Queue: Manages waiting teams.
-- BST: Stores and searches booking records.
-- Stack: Stores cancellation history.
+- main.cpp: Contains the main menu and booking operations.
+- Booking.h: Contains the shared data structures used by the program.
+- Queue.h: Handles the waiting list for each session.
+- LinkedList.h: Manages courts and their time slots.
+- BST.h: Stores and searches active bookings.
+- stack.h: Keeps records of cancelled bookings.
 
-5. Testing
-The application integration requires further verification because the current team headers contain conflicting structure definitions and function interfaces. Individual module tests are available in the team folders.
+The additional header files are included to make the integrated application work together. They do not replace the original files in other team members' folders.
 
-6. Libraries
-- iostream
-- string
+4. Main Operations
 
-7. Compilation
-The modular application requires the shared header definitions and module interfaces to be reconciled before it can be compiled as one application.
+- Add and remove courts.
+- Display court schedules.
+- Make and cancel bookings.
+- Search for bookings.
+- Update booking details.
+- Display active bookings.
+- Manage waiting lists.
+- View cancellation history.
+- Display system statistics.
+
+5. Data Structures
+
+The application uses a Linked List for court sessions, a Queue for waiting teams, a BST for active bookings, and a Stack for cancellation records.
+
+When a booking is cancelled, the next team in the waiting list gets the available session.
+
+6. Shared Data
+
+Booking.h contains the main structures used by the application: Session, WaitNode, Booking, and CancellationNode.
+
+7. Testing
+
+The application should be compiled and tested using its main menu. The main operations include adding courts, making bookings, cancelling bookings, updating records, and checking waiting-list promotion.
+
+8. Libraries
+
+The program uses standard C++ libraries for input, output, and handling text.
+
+9. Compilation and Execution
+
+Open CMD inside the project folder and run:
+
+g++ -std=c++11 -Wall -Wextra main.cpp -o booking.exe
+
+Then run:
+
+booking.exe
