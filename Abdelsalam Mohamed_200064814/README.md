@@ -5,59 +5,51 @@ Main Application – Sports Facility Booking System
 Name: Abdelsalam Mohamed Abdelsalam Ahmed Abdeldayem  
 Student ID: 200064814  
 Course: CS212 – Data Structures  
-CRN Practical Section: 7180  
-Team Number: 56
+Practical Section: 7180  
+Team: 56
 
 2. Description
 
-This part contains the main program for managing sports courts and bookings. Users can add courts, make or cancel bookings, update booking details, and manage waiting lists through a simple menu.
+This part contains the main menu and the operations used to manage courts, bookings, waiting lists, and cancellation records.
 
 3. Files
 
-- main.cpp: Contains the main menu and booking operations.
-- Booking.h: Contains the shared data structures used by the program.
-- Queue.h: Handles the waiting list for each session.
-- LinkedList.h: Manages courts and their time slots.
-- BST.h: Stores and searches active bookings.
-- stack.h: Keeps records of cancelled bookings.
-
-The additional header files are included to make the integrated application work together. They do not replace the original files in other team members' folders.
+- main.cpp: Main menu and booking operations.
+- Booking.h: Shared definitions for the application records.
+- Sorting.h: Sorting functions supplied by Abdallah Yasser.
 
 4. Main Operations
 
-- Add and remove courts.
-- Display court schedules.
-- Make and cancel bookings.
-- Search for bookings.
-- Update booking details.
-- Display active bookings.
-- Manage waiting lists.
-- View cancellation history.
-- Display system statistics.
+Add and remove courts, display schedules, make and cancel bookings, search and update bookings, display waiting lists, view cancellation history, sort bookings, and display system statistics.
 
 5. Data Structures
 
-The application uses a Linked List for court sessions, a Queue for waiting teams, a BST for active bookings, and a Stack for cancellation records.
+- Linked List: Stores court sessions.
+- Queue: Stores waiting teams in FIFO order.
+- BST: Stores active bookings by Booking ID.
+- Stack: Stores cancelled bookings in LIFO order.
 
-When a booking is cancelled, the next team in the waiting list gets the available session.
+When a booking is cancelled, the next waiting team can receive the available session automatically.
 
 6. Shared Data
 
-Booking.h contains the main structures used by the application: Session, WaitNode, Booking, and CancellationNode.
+Booking.h defines Session, WaitNode, Booking, and CancellationNode.
 
 7. Testing
 
-The application should be compiled and tested using its main menu. The main operations include adding courts, making bookings, cancelling bookings, updating records, and checking waiting-list promotion.
+The application was compiled successfully using GCC and tested through its console menu.
+
+Tests included adding and removing courts, booking, waiting-list promotion, searching, updating, moving bookings, cancellation history, sorting, and system statistics.
 
 8. Libraries
 
-The program uses standard C++ libraries for input, output, and handling text.
+The program uses the standard C++ iostream and string headers.
 
 9. Compilation and Execution
 
-Open CMD inside the project folder and run:
+Open CMD inside this folder and run:
 
-g++ -std=c++11 -Wall -Wextra main.cpp -o booking.exe
+g++ -std=c++11 -Wall -Wextra -Wpedantic main.cpp -o booking.exe
 
 Then run:
 
